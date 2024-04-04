@@ -130,3 +130,138 @@ $ kubectl get resourceflavor
 NAME             AGE
 default-flavor   4m53s
 ```
+
+We can now submit a Kubernetes Job to Kueue for execution:
+
+```
+kubectl create -f - <<EOF
+apiVersion: batch/v1
+kind: Job
+metadata:
+  generateName: sample-job-
+  namespace: default
+  labels:
+    kueue.x-k8s.io/queue-name: user-queue
+spec:
+  parallelism: 1
+  completions: 3
+  suspend: true
+  template:
+    spec:
+      containers:
+        - name: dummy-job
+          image: alpine:latest
+          args: ["sleep", "30"]
+          resources:
+            requests:
+              cpu: 1
+              memory: "200Mi"
+      restartPolicy: Never
+EOF
+job.batch/sample-job-q442s created
+```
+
+Monitor its execution in a local queue:
+
+```
+$ kubectl get localqueue
+NAME         CLUSTERQUEUE    PENDING WORKLOADS   ADMITTED WORKLOADS
+user-queue   cluster-queue   0                   1
+
+$ kubectl get workload
+NAME                         QUEUE        ADMITTED BY     AGE
+job-sample-job-q442s-bcaa7   user-queue   cluster-queue   55s
+
+$ kubectl describe workload
+Name:         job-sample-job-q442s-bcaa7
+Namespace:    default
+Labels:       kueue.x-k8s.io/job-uid=9942277f-b504-4100-9f9e-a19147b1d6a8
+Annotations:  <none>
+API Version:  kueue.x-k8s.io/v1beta1
+Kind:         Workload
+Metadata:
+  Creation Timestamp:  2024-04-04T09:34:16Z
+  Finalizers:
+    kueue.x-k8s.io/resource-in-use
+  Generation:  1
+  Owner References:
+    API Version:           batch/v1
+    Block Owner Deletion:  true
+    Controller:            true
+    Kind:                  Job
+    Name:                  sample-job-q442s
+    UID:                   9942277f-b504-4100-9f9e-a19147b1d6a8
+  Resource Version:        1968
+  UID:                     47099990-5e59-4199-9ce2-c2d92de534ab
+Spec:
+  Active:  true
+  Pod Sets:
+    Count:  1
+    Name:   main
+    Template:
+      Metadata:
+      Spec:
+        Containers:
+          Args:
+            sleep
+            30
+          Image:              alpine:latest
+          Image Pull Policy:  Always
+          Name:               dummy-job
+          Resources:
+            Requests:
+              Cpu:                     1
+              Memory:                  200Mi
+          Termination Message Path:    /dev/termination-log
+          Termination Message Policy:  File
+        Dns Policy:                    ClusterFirst
+        Restart Policy:                Never
+        Scheduler Name:                default-scheduler
+        Security Context:
+        Termination Grace Period Seconds:  30
+  Priority:                                0
+  Priority Class Source:
+  Queue Name:                              user-queue
+Status:
+  Admission:
+    Cluster Queue:  cluster-queue
+    Pod Set Assignments:
+      Count:  1
+      Flavors:
+        Cpu:     default-flavor
+        Memory:  default-flavor
+      Name:      main
+      Resource Usage:
+        Cpu:     1
+        Memory:  200Mi
+  Conditions:
+    Last Transition Time:  2024-04-04T09:34:16Z
+    Message:               Quota reserved in ClusterQueue cluster-queue
+    Reason:                QuotaReserved
+    Status:                True
+    Type:                  QuotaReserved
+    Last Transition Time:  2024-04-04T09:34:16Z
+    Message:               The workload is admitted
+    Reason:                Admitted
+    Status:                True
+    Type:                  Admitted
+Events:
+  Type    Reason         Age   From             Message
+  ----    ------         ----  ----             -------
+  Normal  QuotaReserved  89s   kueue-admission  Quota reserved in ClusterQueue cluster-queue, wait time since queued was 0s
+  Normal  Admitted       89s   kueue-admission  Admitted by ClusterQueue cluster-queue, wait time since reservation was 0s
+```
+
+Seeing that the job has been admitted to the queue, we can see the pods that actually run the workload:
+
+```
+$ kubectl get jobs
+NAME               COMPLETIONS   DURATION   AGE
+sample-job-q442s   3/3           104s       2m10s
+
+$ kubectl get pods
+NAME                     READY   STATUS      RESTARTS   AGE
+sample-job-q442s-6mcv8   0/1     Completed   0          48s
+sample-job-q442s-dqvxw   0/1     Completed   0          83s
+sample-job-q442s-gkmbs   0/1     Completed   0          118s
+```
