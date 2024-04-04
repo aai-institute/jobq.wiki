@@ -25,10 +25,16 @@ In order to tear down an existing Colima instance (optionally passing the name o
 $ colima delete
 ```
 
-## Kubernetes: k3d
+## Kubernetes: Minikube
 
-Install k3d:
+Install minikube:
 
 ```
-$ brew install k3d
+$ brew install minikube
+```
+
+Create a cluster:
+
+```
+$ minikube start --driver=docker
 ```
