@@ -9,7 +9,9 @@ $ brew install colima docker
 $ colima start --cpu 4 --memory 8 --vm-type vz --vz-rosetta --disk 80
 ```
 
-In order to tear down an existing Colima instance:
+Optionally, you can append a name for the new instance at the end of the command line.
+
+In order to tear down an existing Colima instance (optionally passing the name of the instance):
 
 ```
 $ colima delete
