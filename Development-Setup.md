@@ -17,16 +17,16 @@ If you have not run this command before, you might have to install Rosetta on yo
 $ softwareupdate --install-rosetta
 ```
 
+In order to tear down an existing Colima instance (optionally passing the name of the instance):
+
+```
+$ colima delete
+```
+
 ## Kubernetes: k3d
 
 Install k3d:
 
 ```
-
-```
-
-In order to tear down an existing Colima instance (optionally passing the name of the instance):
-
-```
-$ colima delete
+$ brew install k3d
 ```
