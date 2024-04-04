@@ -134,7 +134,7 @@ default-flavor   4m53s
 We can now submit a Kubernetes Job to Kueue for execution:
 
 ```
-kubectl create -f - <<EOF
+$ kubectl create -f - <<EOF
 apiVersion: batch/v1
 kind: Job
 metadata:
