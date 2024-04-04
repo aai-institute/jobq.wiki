@@ -114,3 +114,19 @@ resourceflavor.kueue.x-k8s.io/default-flavor created
 clusterqueue.kueue.x-k8s.io/cluster-queue created
 localqueue.kueue.x-k8s.io/user-queue created
 ```
+
+You can check the resources have been created correctly:
+
+```
+$ kubectl get clusterqueue
+NAME            COHORT   PENDING WORKLOADS
+cluster-queue            0
+
+$ kubectl get -A localqueue
+NAMESPACE   NAME         CLUSTERQUEUE    PENDING WORKLOADS   ADMITTED WORKLOADS
+default     user-queue   cluster-queue   0                   0
+
+$ kubectl get resourceflavor
+NAME             AGE
+default-flavor   4m53s
+```
