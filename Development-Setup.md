@@ -6,7 +6,7 @@ Create a new Colima instance, with the `vz` virtualization backend and Rosetta f
 
 ```
 $ brew install colima docker
-$ colima start --cpu 4 --memory 8 --vm-type vz --vz-rosetta --disk 80
+$ colima start --cpu 4 --memory 12 --disk 80
 ```
 
 Optionally, you can append a name for the new instance at the end of the command line.
@@ -15,6 +15,14 @@ If you have not run this command before, you might have to install Rosetta on yo
 
 ```
 $ softwareupdate --install-rosetta
+```
+
+## Kubernetes: k3d
+
+Install k3d:
+
+```
+
 ```
 
 In order to tear down an existing Colima instance (optionally passing the name of the instance):
