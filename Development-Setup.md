@@ -2,11 +2,11 @@ Dev environment
 
 ## Container Runtime: Colima
 
-Create a new Colima instance, with the `vz` virtualization backend and Rosetta for `amd64` emulation:
+Create a new Colima instance, with the `vz` virtualization backend and Rosetta for `amd64` emulation (note: the disk will automatically grow if needed):
 
 ```
 $ brew install colima docker
-$ colima start --cpu 4 --memory 12 --disk 80
+$ colima start --cpu 4 --memory 12 --disk 20
 ```
 
 Optionally, you can append a name for the new instance at the end of the command line.
