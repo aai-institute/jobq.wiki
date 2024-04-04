@@ -108,6 +108,7 @@ metadata:
 spec:
   clusterQueue: "cluster-queue"
 EOF
+
 $ kubectl create -f single-clusterqueue-setup.yaml
 resourceflavor.kueue.x-k8s.io/default-flavor created
 clusterqueue.kueue.x-k8s.io/cluster-queue created
