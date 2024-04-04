@@ -38,3 +38,9 @@ Create a cluster:
 ```
 $ minikube start --driver=docker
 ```
+
+Test your setup by running a simple pod:
+
+```
+$ kubectl run --attach -it --rm --restart=Never --image hello-world test
+```
