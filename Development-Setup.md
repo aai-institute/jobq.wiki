@@ -6,7 +6,7 @@ Create a new Colima instance, with the `vz` virtualization backend and Rosetta f
 
 ```
 $ brew install colima docker
-$ colima start --cpu 4 --memory 12 --disk 20
+$ colima start --cpu 4 --memory 12 --disk 20 --network-address --vm-type vz --vz-rosetta
 ```
 
 Optionally, you can append a name for the new instance at the end of the command line.
