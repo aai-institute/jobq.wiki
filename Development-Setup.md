@@ -79,7 +79,7 @@ kubectl apply --server-side -f https://github.com/kubernetes-sigs/kueue/releases
 
 Set up a single cluster queue for quickstart:
 ```
-cat single-clusterqueue-setup.yaml <<EOF
+cat >single-clusterqueue-setup.yaml <<EOF
 apiVersion: kueue.x-k8s.io/v1beta1
 kind: ResourceFlavor
 metadata:
