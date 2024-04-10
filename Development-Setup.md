@@ -1,5 +1,3 @@
-Dev environment
-
 ## Container Runtime: Colima
 
 Create a new Colima instance, with the `qemu` virtualization backend (note: the disk will automatically grow if needed):
