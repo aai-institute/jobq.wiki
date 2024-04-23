@@ -71,7 +71,7 @@ pod "test" deleted
 [Install](https://kueue.sigs.k8s.io/docs/installation/) the manifests for Kueue:
 
 ```
-VERSION=v0.6.1
+VERSION=v0.6.2
 kubectl apply --server-side -f https://github.com/kubernetes-sigs/kueue/releases/download/$VERSION/manifests.yaml
 ```
 
