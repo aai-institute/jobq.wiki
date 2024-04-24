@@ -66,6 +66,12 @@ For more examples and ideas, visit:
 pod "test" deleted
 ```
 
+If you want to build custom Docker images to run in the Kubernetes cluster, you should set the environment variables to [connect your host to the Docker Engine running inside the Minikube VM](https://minikube.sigs.k8s.io/docs/commands/docker-env/) (so you don't need to sideload images from the host using `minikube load`):
+
+```shell
+$ eval $(minikube docker-env)
+```
+
 ## Install Kueue
 
 [Install](https://kueue.sigs.k8s.io/docs/installation/) the manifests for Kueue:
