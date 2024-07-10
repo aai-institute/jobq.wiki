@@ -72,6 +72,21 @@ If you want to build custom Docker images to run in the Kubernetes cluster, you 
 $ eval $(minikube docker-env)
 ```
 
+### Running a Docker registry in Minikube
+
+Minikube comes with an addon that runs a local instance of the Docker Registry.
+Before you can use it, you need to enable it once:
+
+```shell
+$ minikube addons enable registry
+```
+
+If you want to be able to have stable image names prefixed with `localhost:5000/`, you can run a small proxy container that forwards requests to port 5000 on your machine to the registry container (this needs to be started whenever needed, the container won't stay around):
+
+```shell
+$ docker run --rm -it --network=host alpine ash -c "apk add socat && socat TCP-LISTEN:5000,reuseaddr,fork TCP:$(minikube ip):5000"
+```
+
 ## Install Kueue
 
 [Install](https://kueue.sigs.k8s.io/docs/installation/) the manifests for Kueue:
