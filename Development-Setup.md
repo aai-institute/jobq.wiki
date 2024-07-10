@@ -270,3 +270,13 @@ sample-job-q442s-6mcv8   0/1     Completed   0          48s
 sample-job-q442s-dqvxw   0/1     Completed   0          83s
 sample-job-q442s-gkmbs   0/1     Completed   0          118s
 ```
+
+## Kuberay Operator
+
+In order to submit Ray compute jobs, the Kuberay operator needs to be installed in the cluster first.
+
+```shell
+$ brew install helm  # if necessary
+$ helm repo add kuberay https://ray-project.github.io/kuberay-helm/
+$ helm install kuberay-operator kuberay/kuberay-operator
+```
