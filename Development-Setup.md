@@ -98,7 +98,6 @@ kubectl apply --server-side -f https://github.com/kubernetes-sigs/kueue/releases
 
 Set up a single cluster queue for quickstart:
 ```
-cat >single-clusterqueue-setup.yaml <<EOF
 apiVersion: kueue.x-k8s.io/v1beta1
 kind: ResourceFlavor
 metadata:
@@ -110,15 +109,24 @@ metadata:
   name: "cluster-queue"
 spec:
   namespaceSelector: {} # match all.
+  # Allow preemption of workloads by higher priority ones
+  preemption:
+    reclaimWithinCohort: Any
+    borrowWithinCohort:
+      policy: LowerPriority
+      maxPriorityThreshold: 100
+    withinClusterQueue: LowerPriority
   resourceGroups:
-  - coveredResources: ["cpu", "memory"]
-    flavors:
-    - name: "default-flavor"
-      resources:
-      - name: "cpu"
-        nominalQuota: 4
-      - name: "memory"
-        nominalQuota: 6Gi
+    - coveredResources: ["cpu", "memory", "nvidia.com/gpu"]
+      flavors:
+        - name: "default-flavor"
+          resources:
+            - name: "cpu"
+              nominalQuota: 4
+            - name: "memory"
+              nominalQuota: 6Gi
+            - name: "nvidia.com/gpu"
+              nominalQuota: 1
 ---
 apiVersion: kueue.x-k8s.io/v1beta1
 kind: LocalQueue
@@ -127,12 +135,35 @@ metadata:
   name: "user-queue"
 spec:
   clusterQueue: "cluster-queue"
-EOF
+---
+apiVersion: kueue.x-k8s.io/v1beta1
+kind: WorkloadPriorityClass
+metadata:
+  name: background
+value: 1
+description: "Background (=lowest) priority"
+---
+apiVersion: kueue.x-k8s.io/v1beta1
+kind: WorkloadPriorityClass
+metadata:
+  name: development
+value: 100
+description: "Development priority"
+---
+apiVersion: kueue.x-k8s.io/v1beta1
+kind: WorkloadPriorityClass
+metadata:
+  name: production
+value: 1000
+description: "Production priority"
 
 $ kubectl create -f single-clusterqueue-setup.yaml
 resourceflavor.kueue.x-k8s.io/default-flavor created
 clusterqueue.kueue.x-k8s.io/cluster-queue created
 localqueue.kueue.x-k8s.io/user-queue created
+workloadpriorityclass.kueue.x-k8s.io/background created
+workloadpriorityclass.kueue.x-k8s.io/development created
+workloadpriorityclass.kueue.x-k8s.io/production created
 ```
 
 You can check the resources have been created correctly:
