@@ -34,7 +34,7 @@ $ brew install minikube
 Create a cluster:
 
 ```
-$ minikube start --driver=docker
+$ minikube start --driver=docker --cpus=max --memory=max  # tweak resource limits as desired
 ```
 
 Test your setup by running a simple pod:
