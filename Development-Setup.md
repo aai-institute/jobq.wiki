@@ -96,7 +96,7 @@ VERSION=v0.7.1
 kubectl apply --server-side -f https://github.com/kubernetes-sigs/kueue/releases/download/$VERSION/manifests.yaml
 ```
 
-Set up a single cluster queue, local queue, and a few default priority classes for quickstart:
+Set up a single cluster queue, local queue, and a few default priority classes for quickstart (might have to wait a few moments after the previous command to allow all Kueue components to start running):
 ```
 apiVersion: kueue.x-k8s.io/v1beta1
 kind: ResourceFlavor
