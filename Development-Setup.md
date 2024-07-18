@@ -2,7 +2,7 @@
 
 Create a new Colima instance, with the `qemu` virtualization backend (note: the disk will automatically grow if needed):
 
-```
+```console
 $ brew install colima docker
 $ colima start --cpu 4 --memory 12 --disk 20 --network-address --vm-type qemu
 ```
@@ -12,14 +12,14 @@ Optionally, you can append a name for the new instance at the end of the command
 <!--
 If you have not run this command before, you might have to install Rosetta on your system as well:
 
-```
+```console
 $ softwareupdate --install-rosetta
 ```
 -->
 
 In order to tear down an existing Colima instance (optionally passing the name of the instance):
 
-```
+```console
 $ colima delete
 ```
 
@@ -27,19 +27,19 @@ $ colima delete
 
 Install minikube:
 
-```
+```console
 $ brew install minikube
 ```
 
 Create a cluster:
 
-```
+```console
 $ minikube start --driver=docker --cpus=max --memory=max  # tweak resource limits as desired
 ```
 
 Test your setup by running a simple pod:
 
-```
+```console
 $ kubectl run --attach -it --rm --restart=Never --image hello-world test
 
 Hello from Docker!
@@ -68,7 +68,7 @@ pod "test" deleted
 
 If you want to build custom Docker images to run in the Kubernetes cluster, you should set the environment variables to [connect your host to the Docker Engine running inside the Minikube VM](https://minikube.sigs.k8s.io/docs/commands/docker-env/) (so you don't need to sideload images from the host using `minikube load`):
 
-```shell
+```console
 $ eval $(minikube docker-env)
 ```
 
@@ -77,13 +77,13 @@ $ eval $(minikube docker-env)
 Minikube comes with an addon that runs a local instance of the Docker Registry.
 Before you can use it, you need to enable it once:
 
-```shell
+```console
 $ minikube addons enable registry
 ```
 
 If you want to be able to have stable image names prefixed with `localhost:5000/`, you can run a small proxy container that forwards requests to port 5000 on your machine to the registry container (this needs to be started whenever needed, the container won't stay around):
 
-```shell
+```console
 $ docker run --rm -it --network=host alpine ash -c "apk add socat && socat TCP-LISTEN:5000,reuseaddr,fork TCP:$(minikube ip):5000"
 ```
 
@@ -91,13 +91,14 @@ $ docker run --rm -it --network=host alpine ash -c "apk add socat && socat TCP-L
 
 [Install](https://kueue.sigs.k8s.io/docs/installation/) the manifests for Kueue:
 
-```
+```console
 VERSION=v0.7.1
 kubectl apply --server-side -f https://github.com/kubernetes-sigs/kueue/releases/download/$VERSION/manifests.yaml
 ```
 
 Set up a single cluster queue, local queue, and a few default priority classes for quickstart (might have to wait a few moments after the previous command to allow all Kueue components to start running):
-```
+```console
+$ cat single-clusterqueue-setup.yml
 apiVersion: kueue.x-k8s.io/v1beta1
 kind: ResourceFlavor
 metadata:
@@ -168,7 +169,7 @@ workloadpriorityclass.kueue.x-k8s.io/production created
 
 You can check the resources have been created correctly:
 
-```
+```console
 $ kubectl get clusterqueue
 NAME            COHORT   PENDING WORKLOADS
 cluster-queue            0
@@ -190,7 +191,7 @@ production    1000
 
 We can now submit a Kubernetes Job to Kueue for execution:
 
-```
+```console
 $ kubectl create -f - <<EOF
 apiVersion: batch/v1
 kind: Job
@@ -220,7 +221,7 @@ job.batch/sample-job-q442s created
 
 Monitor its execution in a local queue:
 
-```
+```console
 $ kubectl get localqueue
 NAME         CLUSTERQUEUE    PENDING WORKLOADS   ADMITTED WORKLOADS
 user-queue   cluster-queue   0                   1
@@ -311,7 +312,7 @@ Events:
 
 Seeing that the job has been admitted to the queue, we can see the pods that actually run the workload:
 
-```
+```console
 $ kubectl get jobs
 NAME               COMPLETIONS   DURATION   AGE
 sample-job-q442s   3/3           104s       2m10s
@@ -327,7 +328,7 @@ sample-job-q442s-gkmbs   0/1     Completed   0          118s
 
 In order to submit Ray compute jobs, the Kuberay operator needs to be installed in the cluster first.
 
-```shell
+```console
 $ brew install helm  # if necessary
 $ helm repo add kuberay https://ray-project.github.io/kuberay-helm/
 $ helm repo update
