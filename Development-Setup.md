@@ -330,6 +330,6 @@ In order to submit Ray compute jobs, the Kuberay operator needs to be installed 
 ```shell
 $ brew install helm  # if necessary
 $ helm repo add kuberay https://ray-project.github.io/kuberay-helm/
-$ help repo update
+$ helm repo update
 $ helm install kuberay-operator kuberay/kuberay-operator
 ```
