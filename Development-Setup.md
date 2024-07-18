@@ -180,6 +180,12 @@ default     user-queue   cluster-queue   0                   0
 $ kubectl get resourceflavor
 NAME             AGE
 default-flavor   4m53s
+
+$ kubectl get workloadpriorityclasses
+NAME          VALUE
+background    1
+development   100
+production    1000
 ```
 
 We can now submit a Kubernetes Job to Kueue for execution:
