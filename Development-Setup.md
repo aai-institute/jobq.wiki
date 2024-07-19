@@ -98,7 +98,7 @@ kubectl apply --server-side -f https://github.com/kubernetes-sigs/kueue/releases
 
 Set up a single cluster queue, local queue, and a few default priority classes for quickstart (might have to wait a few moments after the previous command to allow all Kueue components to start running):
 ```console
-$ cat single-clusterqueue-setup.yml
+$ cat single-clusterqueue-setup.yaml
 apiVersion: kueue.x-k8s.io/v1beta1
 kind: ResourceFlavor
 metadata:
