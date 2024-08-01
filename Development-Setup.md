@@ -1,4 +1,4 @@
-tl;dr: Execute the `hack/bootstrap-demo-env.sh` script in the repository, which will perform the steps below automatically 🥳 
+tl;dr: Execute the `hack/bootstrap-demo-env.sh` script in the repository, which automates the steps below 🥳 
 
 ## Container Runtime: Colima
 
