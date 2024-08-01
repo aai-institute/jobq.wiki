@@ -1,3 +1,5 @@
+tl;dr: Execute the `hack/bootstrap-demo-env.sh` script in the repository, which will perform the steps below automatically. 🥳 
+
 ## Container Runtime: Colima
 
 Create a new Colima instance, with the `qemu` virtualization backend (note: the disk will automatically grow if needed):
