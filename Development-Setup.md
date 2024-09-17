@@ -94,7 +94,7 @@ $ docker run --rm -it --network=host alpine ash -c "apk add socat && socat TCP-L
 [Install](https://kueue.sigs.k8s.io/docs/installation/) the manifests for Kueue:
 
 ```console
-VERSION=v0.8.0
+VERSION=v0.8.1
 kubectl apply --server-side -f https://github.com/kubernetes-sigs/kueue/releases/download/$VERSION/manifests.yaml
 ```
 
